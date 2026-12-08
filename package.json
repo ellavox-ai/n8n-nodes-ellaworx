@@ -1,0 +1,65 @@
+{
+	"name": "n8n-nodes-ellaworx",
+	"version": "0.1.0",
+	"description": "n8n community node for Ellaworx: run a published decision schema through the Ellaworx Decision Gateway, with provider fallback and confidence routing.",
+	"license": "MIT",
+	"homepage": "https://platform.ellaworx.ai/docs/decisions/n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"ellaworx",
+		"decisions",
+		"classification",
+		"llm"
+	],
+	"author": {
+		"name": "Ellavox AI",
+		"email": "support@ellavox.ai",
+		"url": "https://www.ellavox.ai"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ellavox-ai/n8n-nodes-ellaworx.git"
+	},
+	"bugs": {
+		"url": "https://github.com/ellavox-ai/n8n-nodes-ellaworx/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"type-check": "tsc --noEmit -p tsconfig.test.json",
+		"test": "vitest run",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/EllaworxApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/EllaworxDecision/EllaworxDecision.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.5.4",
+		"@types/node": "26.6.11",
+		"eslint": "9.39.4",
+		"n8n-workflow": "2.50.7",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3",
+		"vitest": "4.1.11",
+		"zod": "3.25.76"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

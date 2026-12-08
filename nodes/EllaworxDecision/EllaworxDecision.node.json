@@ -1,0 +1,21 @@
+{
+	"node": "n8n-nodes-ellaworx.ellaworxDecision",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["AI", "Data & Storage"],
+	"subcategories": {
+		"AI": ["Miscellaneous", "Root Nodes"]
+	},
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://platform.ellaworx.ai/docs/getting-started/api-authentication"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://platform.ellaworx.ai/docs/decisions/calling-the-gateway"
+			}
+		]
+	}
+}
