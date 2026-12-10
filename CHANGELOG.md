@@ -10,5 +10,5 @@ First release.
   - Inputs as name/value rows or one JSON object.
   - Options for provider, model, timeout and metadata. The n8n workflow and execution IDs are added to the metadata by default.
   - **Route by Confidence** gives the node two outputs, Confident and Needs Review.
-  - Failures carry the gateway's reason, a hint, and what each provider attempt answered.
+  - Failures carry the gateway's reason, a hint, and what each provider attempt answered. A rate limit (`429 rate_limited`) is marked retryable; a spent usage quota (`429 usage_exceeded`) is not.
   - Usable as an n8n AI Agent tool.
