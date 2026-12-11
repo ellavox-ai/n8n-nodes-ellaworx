@@ -209,6 +209,16 @@ describe('answers and failures', () => {
 		expect(summary.description).toContain('jev/m2: error (auth)');
 	});
 
+	it('retries a rate limit, but not a spent usage quota', () => {
+		expect(describeFailure(429, { error: 'limited', code: 'rate_limited' }).retryable).toBe(true);
+		const spent = describeFailure(429, {
+			error: 'API key usage exceeded',
+			code: 'usage_exceeded',
+		});
+		expect(spent.retryable).toBe(false);
+		expect(spent.description).toContain('quota');
+	});
+
 	it('falls back sensibly for a status the table does not name', () => {
 		expect(describeFailure(503, {}).retryable).toBe(true);
 		expect(describeFailure(418, {}).message).toBe('Decision failed: HTTP 418');

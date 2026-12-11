@@ -299,10 +299,16 @@ export function describeFailure(status: number, failure: DecisionFailureBody): F
 			hint: 'No configured provider can run this schema. Add a provider or change the schema; retrying does not help.',
 			retryable: false,
 		},
-		429: {
-			hint: 'The API key is rate limited. Retry after a short pause.',
-			retryable: true,
-		},
+		429:
+			failure.code === 'usage_exceeded'
+				? {
+						hint: "The API key's usage quota is spent. Ask an administrator to raise it; retrying does not help.",
+						retryable: false,
+					}
+				: {
+						hint: 'The API key is rate limited. Retry after a short pause.',
+						retryable: true,
+					},
 		500: {
 			hint: 'The gateway failed on its side. Retry later, with a pause.',
 			retryable: true,

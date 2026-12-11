@@ -89,7 +89,7 @@ A failed run stops the workflow with the gateway's reason and what to do about i
 
 With **Continue On Fail** on in the node's settings, the item carries `error`, `status`, `code` and, when present, `attempts` or `missingInputs` instead. With **Route by Confidence** on, those items go to **Needs Review**, since no decision came back.
 
-Responses `429`, `500` and `502` are worth retrying: turn on **Retry On Fail** in the node's settings. Every other failure repeats until the request or the Ellaworx configuration changes.
+A rate limit (`429` with code `rate_limited`), `500` and `502` are worth retrying: turn on **Retry On Fail** in the node's settings. Every other failure repeats until the request or the Ellaworx configuration changes. That includes a `429` with code `usage_exceeded`, which lasts until an administrator raises the key's quota.
 
 ## Resources
 
